@@ -57,4 +57,4 @@ show = st.checkbox("Show raw data")
 if show: 
     st.dataframe(df)
 
-st.pyplot(fig)
+# st.pyplot(fig)
