@@ -1,0 +1,37 @@
+import streamlit as st
+import pandas as pd
+
+@st.cache_data                     # loads the file once, not on every rerun
+def load():
+    return pd.read_csv("cars_poor.csv")
+
+df = load()
+
+st.title("My app")
+st.header("Section")
+st.subheader("Smaller section")
+st.markdown("Some **markdown text")
+st.write(anything)
+st.write(anything) #text, numbers, dataframes, works for all 
+st.metric ("Total", 1234) #For big headline figures
+
+st.dataframe(df) #creates an interactive table
+st.table(df.head())
+
+# Built in charts: 
+
+# st.bar_chart(df, x="area", y="value")
+# st.line_chart(df, x="year", y="value")
+# st.scatter_chart(df, x="perc_nocars", y="perc_poor")
+st.scatter_chart(df, x = "perc_poor")
+
+#Widgets
+
+la = st.selectbox()
+
+# la = st.selectbox("Local authority", sorted(df["la"].unique()))
+
+# filtered = df[df["la"] == la]
+
+# st.dataframe(filtered)
+# st.scatter_chart(filtered, x="perc_nocars", y="perc_poor")
