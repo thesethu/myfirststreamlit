@@ -27,7 +27,7 @@ st.scatter_chart(df, x = "perc_nocars", y = "perc_poor")
 
 #Widgets
 
-la = st.selectbox()
+# la = st.selectbox()
 
 # la = st.selectbox("Local authority", sorted(df["la"].unique()))
 
