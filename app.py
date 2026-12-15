@@ -53,6 +53,7 @@ col1, col2 = st.columns(2)
 col1.metric("Areas",len(filtered))
 col2.metric("Mean % poor", round(filtered["perc_poor"].mean(),1))
 
+show = st.checkbox("Show raw data")
 if show: 
     st.dataframe(df)
 
