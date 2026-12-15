@@ -23,7 +23,7 @@ st.table(df.head())
 # st.bar_chart(df, x="area", y="value")
 # st.line_chart(df, x="year", y="value")
 # st.scatter_chart(df, x="perc_nocars", y="perc_poor")
-st.scatter_chart(df, x = "perc_poor")
+st.scatter_chart(df, x = "perc_nocars", y = "perc_poor")
 
 #Widgets
 
@@ -35,3 +35,24 @@ la = st.selectbox()
 
 # st.dataframe(filtered)
 # st.scatter_chart(filtered, x="perc_nocars", y="perc_poor")
+
+#RANGE SLIDER 
+
+low, high = st.slider("% poor", 0, 100, (0,100))
+
+
+filtered = df[(df["perc_poor"] >= low) &(df["perc_poor"] <= high)]
+
+
+# LAYOUT 
+
+
+la = st.sidebar.selectbox("LSOA name","perc_poor", "perc_nocars")
+
+col1.metric("Areas",len(filtered))
+col2.metric("Mean % poor", round(filtered["perc_poor"].mean(),1))
+
+if show: 
+    st.dataframe(df)
+
+st.pyplot(fig)
