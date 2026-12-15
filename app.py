@@ -10,9 +10,9 @@ df = load()
 st.title("My app")
 st.header("Section")
 st.subheader("Smaller section")
-st.markdown("Some **markdown text")
-st.write(anything)
-st.write(anything) #text, numbers, dataframes, works for all 
+st.markdown("Some **markdown** text")
+# st.write(anything)
+# st.write(anything) #text, numbers, dataframes, works for all 
 st.metric ("Total", 1234) #For big headline figures
 
 st.dataframe(df) #creates an interactive table
