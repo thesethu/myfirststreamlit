@@ -47,7 +47,7 @@ filtered = df[(df["perc_poor"] >= low) &(df["perc_poor"] <= high)]
 # LAYOUT 
 
 
-la = st.sidebar.selectbox("LSOA name","perc_poor", "perc_nocars")
+la = st.sidebar.selectbox(label = "LSOA name", options = ["LSOA", "LSOA name", "LA","perc_poor","perc_nocars"])
 
 col1.metric("Areas",len(filtered))
 col2.metric("Mean % poor", round(filtered["perc_poor"].mean(),1))
